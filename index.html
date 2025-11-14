@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video Corruption Checker</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #ccc; color: #eee; padding: 20px; }
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; padding: 20px; }
     input, button { padding: 10px; margin-top: 10px; width: 100%; border-radius: 6px; border: none; }
     button { background: #2ecc71; color: #000; cursor: pointer; font-weight: bold; }
     #log { margin-top: 20px; white-space: pre-wrap; background: #222; padding: 10px; border-radius: 6px; }
@@ -71,7 +71,7 @@ function monitorFreeze() {
     const current = vid.currentTime;
 
     if (current === lastTime && !vid.paused) {
-      log("Freeze terdeteksi di detik: " + current.toFixed(2));
+      log("Freeze terdeteksi di detik: " + current.toFixed
       alert("ERROR: Video freeze di detik " + current.toFixed(2));
       clearInterval(freezeDetector);
       (2));
