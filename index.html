@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Corruption Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ccc; color: #eee; padding: 20px; }
+    input, button { padding: 10px; margin-top: 10px; width: 100%; border-radius: 6px; border: none; }
+    button { background: #2ecc71; color: #000; cursor: pointer; font-weight: bold; }
+    #log { margin-top: 20px; white-space: pre-wrap; background: #222; padding: 10px; border-radius: 6px; }
+    video { width: 100%; margin-top: 20px; background: #000; }
+  </style>
+</head>
+<body>
+  <h2>Video Corruption Checker (HTML5 Seed Method)</h2>
+
+  <label>Masukkan URL Video (Dropbox):</label>
+  <input type="text" id="urlInput" placeholder="Paste URL di sini" />
+
+  <button onclick="startCheck()">Mulai Cek</button>
+
+  <video id="player" controls></video>
+
+  <div id="log"></div>
+
+<script>
+function convertDropboxLink(url) {
+  if (url.includes("dl.dropboxusercontent.com")) return url;
+  return url
+    .replace("www.dropbox.com", "dl.dropboxusercontent.com")
+    .replace("?dl=0", "?dl=1");
+}
+
+let freezeDetector;
+let lastTime = 0;
+
+function log(msg) {
+  document.getElementById("log").textContent += msg + "\n";
+}
+
+function startCheck() {
+  document.getElementById("log").textContent = "";
+  const inputUrl = document.getElementById("urlInput").value.trim();
+  if (!inputUrl) return log("URL kosong.");
+
+  const finalUrl = convertDropboxLink(inputUrl);
+  log("URL final: " + finalUrl);
+
+  const vid = document.getElementById("player");
+  vid.src = finalUrl;
+  vid.load();
+
+  log("Memulai pemutaran...");
+
+  vid.onloadeddata = () => {
+    vid.playbackRate = 16.0; // speed maksimum yang stabil di HTML5 // percepat
+    vid.play();
+    monitorFreeze();
+  };
+
+  vid.onerror = () => { log("ERROR: Video gagal diputar."); alert("ERROR: Video tidak bisa diputar sama sekali."); };
+  vid.onended = () => { log("Video selesai diputar tanpa freeze. ✔ Kemungkinan aman."); alert("SELESAI: Tidak ditemukan error pada video."); };
+}
+
+function monitorFreeze() {
+  const vid = document.getElementById("player");
+  clearInterval(freezeDetector);
+
+  freezeDetector = setInterval(() => {
+    const current = vid.currentTime;
+
+    if (current === lastTime && !vid.paused) {
+      log("Freeze terdeteksi di detik: " + current.toFixed(2));
+      alert("ERROR: Video freeze di detik " + current.toFixed(2));
+      clearInterval(freezeDetector);
+      (2));
+      clearInterval(freezeDetector);
+    }
+
+    lastTime = current;
+  }, 500);
+}
+</script>
+</body>
+</html>
